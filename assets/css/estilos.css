@@ -1,0 +1,58 @@
+:root{
+  --coffee-1: #f6efe8;
+  --coffee-2: #eadccb;
+  --coffee-3: #d8bfa8;
+  --coffee-4: #b58a62;
+  --coffee-5: #8b5e3c;
+}
+
+/* Base */
+body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background: var(--coffee-1); color:#3b2e2a; margin:0; }
+
+/* Header */
+.bg-coffee-gradient { background: linear-gradient(90deg,var(--coffee-1),var(--coffee-2)); }
+.logo{ width:56px; height:56px; object-fit:cover; border-radius:8px; }
+.brand-text{ font-weight:700; color:var(--coffee-5); font-size:1.1rem; }
+
+/* Navbar / Buttons */
+.bg-coffee-dark { background: linear-gradient(90deg,var(--coffee-4),var(--coffee-5)); }
+.btn-primary, .btn-coffee { background: linear-gradient(180deg,var(--coffee-5),var(--coffee-4)); border: none; color: #fff; }
+.btn-outline-light { color:#fff; border-color: rgba(255,255,255,0.3); }
+.nav-btn {
+    background: linear-gradient(145deg, #a37654, #8a5f3e); /* café degradado elegante */
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 30px; /* estilo pill */
+    border: none;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: linear-gradient(145deg, #b98863, #9a6c47);
+    transform: translateY(-3px); /* se eleva suavemente */
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+}
+
+.nav-btn:active {
+    transform: scale(0.96);
+}
+
+
+/* Product cards */
+.product-card{ border-radius:12px; overflow:hidden; }
+.product-card img{ height:220px; object-fit:cover; }
+
+/* Hero */
+.hero{ background: linear-gradient(180deg,var(--coffee-1),var(--coffee-2)); padding:60px 15px; margin-bottom:20px; }
+
+/* Carrito */
+#carrito-lista .item { background:#fff; padding:12px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); margin-bottom:12px; display:flex; gap:12px; align-items:center; }
+#carrito-lista img { width:100px; border-radius:8px; }
+
+/* Responsive tweaks */
+@media (max-width:768px){
+  .product-card img{ height:180px; }
+  .brand-text{ display:none; }
+}
