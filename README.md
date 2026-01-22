@@ -1,28 +1,81 @@
-🌸 Solo Marcelina — Tienda de Belleza
+🛍️ Solo Marcelina — Tienda Web de Cosmética
 
-Solo Marcelina es una tienda web de productos cosméticos y de cuidado personal.
-Este proyecto incluye catálogo, vista de producto, carrito de compras persistente, página de contacto y una integración básica de pago mediante MercadoPago.
+Proyecto de tienda web desarrollado con HTML, CSS, JavaScript y PHP, enfocado en la venta de productos de cosmética y cuidado personal.
+El sistema implementa carrito de compras persistente, gestión de sesiones por usuario, registro de navegación y pasarela de pago con Mercado Pago.
 
-🛒 Características principales
+📌 Objetivo del Proyecto
 
-✔ Catálogo dinámico de productos
-✔ Carrito de compras con localStorage (persistencia aunque cierres la página)
-✔ Sistema de aumento/disminución de cantidades
-✔ Cálculo automático del total
-✔ Integración de MercadoPago (pago.js)
-✔ Diseño responsivo con Bootstrap 5
-✔ Estilos personalizados con paleta tipo “café”
-✔ Páginas incluidas: Inicio, Productos, Sobre Nosotros, Contacto, Carrito, Producto individual
-✔ Código organizado, mantenible y escalable
+Desarrollar una aplicación web que permita:
 
-📁 Estructura del proyecto
-Solo-Marcelina/
+Mostrar productos de manera clara y responsiva
+
+Permitir agregar, modificar y eliminar productos del carrito
+
+Mantener información del usuario entre sesiones
+
+Registrar las últimas páginas visitadas
+
+Simular un flujo real de compra con pasarela de pago
+
+🚀 Funcionalidades Principales
+
+📦 Catálogo de productos dinámico
+
+🛒 Carrito de compras persistente (localStorage)
+
+➕➖ Gestión de cantidades por producto
+
+👤 Simulación de sesiones de usuario
+
+🧭 Registro de últimas localizaciones visitadas
+
+💳 Integración con Mercado Pago
+
+📱 Diseño responsive con Bootstrap
+
+🎨 Estilos personalizados (tema café)
+
+🧠 Lógica de Sesiones de Usuario
+
+Cada usuario mantiene su información de manera independiente usando localStorage, permitiendo:
+
+Conservar el carrito aunque se recargue la página
+
+Mantener datos del usuario durante la navegación
+
+Registrar las últimas páginas visitadas
+
+Ejemplo de datos almacenados:
+
+{
+  "carrito": [
+    { "nombre": "Crema Hidratante", "precio": 9990, "cantidad": 2 }
+  ],
+  "historial": ["index.html", "producto.html", "carrito.html"]
+}
+
+💾 Uso de localStorage
+
+Se utiliza localStorage para:
+
+Guardar el carrito de compras
+
+Recuperar el carrito al recargar la página
+
+Registrar navegación del usuario
+
+Ejemplo de implementación
+localStorage.setItem('carrito', JSON.stringify(carrito));
+JSON.parse(localStorage.getItem('carrito'));
+
+🗂️ Estructura del Proyecto
+SoloMarcelina/
 │
 ├── index.html
 ├── producto.html
 ├── carrito.html
-├── sobre.html
 ├── contacto.html
+├── sobre.html
 │
 ├── assets/
 │   ├── css/
@@ -31,73 +84,107 @@ Solo-Marcelina/
 │   │   ├── script.js
 │   │   └── pago.js
 │   └── img/
-│       ├── logo.jpg
-│       ├── prod1.jpg
-│       ├── prod2.jpg
-│       ├── ...
+│
+├── server/
+│   └── crear_preferencia.php
 │
 └── README.md
 
-🧰 Tecnologías utilizadas
+🎨 Tecnologías Utilizadas
 
-HTML5
+HTML5 – Estructura
 
-CSS3 + Custom Design
+CSS3 – Estilos personalizados
 
-Bootstrap 5.3
+Bootstrap 5 – Diseño responsive
 
-JavaScript (DOM, eventos, localStorage)
+JavaScript ES6 – Lógica del sistema
 
-MercadoPago Checkout
+PHP – Backend para pagos
 
-Responsive Web Design (RWD)
+Mercado Pago API – Pasarela de pago
 
-🛍️ Funcionamiento del carrito
+localStorage – Persistencia de datos
 
-📌 El carrito funciona completamente con JavaScript + localStorage.
+🔄 Diagramas de Flujo
+🛒 Flujo: Agregar Producto al Carrito
+[Usuario]
+   ↓
+[Clic en "Comprar"]
+   ↓
+¿Producto existe?
+ ├─ Sí → Aumentar cantidad
+ └─ No → Agregar nuevo producto
+   ↓
+Guardar en localStorage
+   ↓
+Actualizar vista del carrito
 
-Cada vez que se presiona Comprar, se agrega un producto.
+💾 Flujo: Carga de Sesión del Usuario
+[Inicio de página]
+   ↓
+¿Existe carrito en localStorage?
+ ├─ Sí → Cargar datos
+ └─ No → Crear carrito vacío
+   ↓
+Renderizar productos
 
-Si el producto ya existe, se incrementa su cantidad.
+🧭 Flujo: Registro de Navegación
+[Cargar página]
+   ↓
+Obtener historial del usuario
+   ↓
+Agregar página actual
+   ↓
+Limitar a últimas N páginas
+   ↓
+Guardar en localStorage
 
-El usuario puede:
+💳 Flujo de Pago con Mercado Pago
+[Usuario presiona "Pagar"]
+   ↓
+Validar carrito
+   ↓
+Enviar datos al servidor (PHP)
+   ↓
+Crear preferencia Mercado Pago
+   ↓
+Recibir init_point
+   ↓
+Redirigir a Mercado Pago
 
-Aumentar cantidad
+✅ Mejoras Implementadas
 
-Disminuir cantidad
+✔ Persistencia total del carrito
 
-Eliminar productos cuando su cantidad llega a 0
+✔ Manejo de cantidades (+ / -)
 
-Vaciar el carrito completo
+✔ Interfaz más clara y moderna
 
-El total se actualiza automáticamente.
+✔ Separación de lógica JS
 
-📦 Instalación y uso
+✔ Uso de arreglos para productos
 
-Clonar el repositorio:
+✔ Integración real de pago
 
-git clone https://github.com/usuario/solo-marcelina.git
+✔ Registro de navegación del usuario
 
+✔ Código modular y comentado
 
-Abrir index.html en el navegador.
+📌 Posibles Mejoras Futuras
 
-Asegurarse de usar un servidor local si se usa la API de MercadoPago.
+Autenticación real de usuarios
 
-Ejemplo con Live Server (VS Code):
+Panel de administración
 
-Click derecho → Open with Live Server
+Base de datos (MySQL)
 
-💳 Pagos con MercadoPago
+Historial de compras
 
-El archivo pago.js utiliza los datos del carrito almacenados en localStorage para generar una preferencia de pago.
+Mini carrito en navbar
 
-📌 Requiere clave pública + clave secreta de MercadoPago.
+Filtros por categoría
 
 👩‍💻 Autor
-Alonso Soto
-Solo Marcelina
-Proyecto desarrollado con fines educativos y de práctica de desarrollo web.
 
-📄 Licencia
-
-Uso libre para fines educativos.
+Proyecto desarrollado por Alonso Soto con fines educativos como práctica de JavaScript, manejo de arreglos, sesiones y almacenamiento local, simulando un entorno real de e-commerce.
