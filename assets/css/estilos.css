@@ -56,3 +56,55 @@ body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; 
   .product-card img{ height:180px; }
   .brand-text{ display:none; }
 }
+
+/* ==============================
+   NAVBAR SOLO MARCELINA
+================================ */
+
+.navbar {
+  padding: 0.75rem 0;
+}
+
+/* Links del menú */
+.nav-coffee {
+  color: #fff !important;
+  padding: 0.45rem 1rem;
+  border-radius: 50px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Hover desktop */
+.nav-coffee:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* Botón hamburguesa */
+.custom-toggler {
+  border: none;
+}
+
+.custom-toggler:focus {
+  box-shadow: none;
+}
+
+/* Cambiar color del icono hamburguesa */
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* Menú móvil */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: linear-gradient(135deg, #5a3e2b, #3b261a);
+    padding: 1rem;
+    border-radius: 16px;
+    margin-top: 0.75rem;
+  }
+
+  .nav-coffee {
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+}
